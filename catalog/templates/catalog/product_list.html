@@ -1,0 +1,60 @@
+{% extends 'catalog/base.html' %}
+{% block title %}Catálogo — ecommerce_loja{% endblock %}
+{% block content %}
+<div class="container">
+  <!-- TODO: Hero / banner do Figma -->
+  <section class="mb-4">
+    <div class="placeholder-hero rounded-3 p-5 text-center">
+      <h1 class="m-0">HERO / BANNER</h1>
+      <p class="m-0 text-muted">Substituir pelo hero do Figma</p>
+    </div>
+  </section>
+
+  <!-- TODO: Filtros (categoria, tamanho, preço) -->
+  <section class="mb-3">
+    <div class="d-flex flex-wrap gap-2 align-items-center">
+      <span class="text-muted">Filtros (placeholder):</span>
+      <button class="btn btn-outline-secondary btn-sm">Categoria</button>
+      <button class="btn btn-outline-secondary btn-sm">Tamanho</button>
+      <button class="btn btn-outline-secondary btn-sm">Preço</button>
+      <div class="ms-auto">
+        <select class="form-select form-select-sm">
+          <option>Ordenar</option>
+          <option>Mais recentes</option>
+          <option>Menor preço</option>
+          <option>Maior preço</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <!-- Grade de produtos vazia (iremos injetar dados reais depois) -->
+  <section>
+    <div class="row g-4">
+      <!-- TODO: substituir por loop do Django quando tivermos models -->
+      {% for _ in 1|make_list:8 %}
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="card h-100 product-card">
+          <div class="placeholder-img card-img-top"></div>
+          <div class="card-body">
+            <div class="small text-muted mb-1">Categoria</div>
+            <h6 class="mb-1">Nome do Produto</h6>
+            <div class="text-muted">R$ 0,00</div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- TODO: Paginação -->
+  <nav class="mt-4">
+    <ul class="pagination pagination-sm justify-content-center">
+      <li class="page-item disabled"><span class="page-link">«</span></li>
+      <li class="page-item active"><span class="page-link">1</span></li>
+      <li class="page-item"><a class="page-link" href="#">2</a></li>
+      <li class="page-item"><a class="page-link" href="#">»</a></li>
+    </ul>
+  </nav>
+</div>
+{% endblock %}

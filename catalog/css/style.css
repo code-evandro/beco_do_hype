@@ -1,0 +1,36 @@
+/* -------- Tokens (ajuste depois com as cores/tipografia do Figma) -------- */
+:root{
+  --bg: #0f0f10;
+  --surface: #151517;
+  --text: #e9e9ea;
+  --muted: #9b9b9e;
+  --stroke: #2a2a2d;
+  --brand: #e3ff52; /* placeholder neon */
+  --radius: 16px;
+}
+
+html, body { height: 100%; }
+body.bg-body { background: var(--bg); color: var(--text); }
+
+/* Header / Footer */
+.bh-header, .bh-footer { background: var(--surface); }
+.brand { color: var(--text); text-decoration: none; font-weight: 700; letter-spacing: .5px; }
+.nav-link-inline { color: var(--muted); margin-left: 1rem; text-decoration: none; }
+.nav-link-inline:hover { color: var(--text); }
+
+/* Placeholders visuais para onde entra layout do Figma */
+.placeholder-hero { background: linear-gradient(135deg, #1a1a1d, #101012); border: 1px dashed var(--stroke); color: var(--muted); }
+.placeholder-img { background: #1c1c20; border: 1px dashed var(--stroke); }
+
+/* Cards de produto (vazios por enquanto) */
+.product-card { background: var(--surface); border: 1px solid var(--stroke); border-radius: var(--radius); overflow: hidden; }
+.card-img-top { height: 240px; object-fit: cover; background: #161618; }
+
+/* Pequenos ajustes */
+.border-top, .border-bottom { border-color: var(--stroke) !important; }
+.text-muted { color: var(--muted) !important; }
+.btn-dark { background: #000; border-color: #000; }
+
+@media (min-width: 992px) {
+  .card-img-top { height: 300px; }
+}

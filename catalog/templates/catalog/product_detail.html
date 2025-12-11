@@ -1,0 +1,35 @@
+{% extends 'catalog/base.html' %}
+{% block title %}Detalhe — ecommerce_loja{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="row g-4">
+    <div class="col-lg-6">
+      <!-- TODO: Gallery / Carousel do Figma -->
+      <div class="placeholder-img ratio ratio-1x1 rounded-3"></div>
+    </div>
+    <div class="col-lg-6">
+      <!-- TODO: Título, preço, tamanhos, CTA -->
+      <div class="mb-2 small text-muted">Categoria</div>
+      <h2 class="mb-2">Nome do Produto</h2>
+      <div class="fs-4 mb-3">R$ 0,00</div>
+
+      <div class="mb-3">
+        <div class="fw-semibold mb-1">Tamanhos</div>
+        <div class="d-flex flex-wrap gap-2">
+          <span class="badge text-bg-light text-dark">P</span>
+          <span class="badge text-bg-light text-dark">M</span>
+          <span class="badge text-bg-light text-dark">G</span>
+          <span class="badge text-bg-light text-dark">GG</span>
+        </div>
+      </div>
+
+      <p class="text-muted">Descrição do produto (placeholder).</p>
+
+      <div class="d-flex gap-2">
+        <button class="btn btn-dark" disabled>Comprar (em breve)</button>
+        <a href="/" class="btn btn-outline-secondary">Voltar</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

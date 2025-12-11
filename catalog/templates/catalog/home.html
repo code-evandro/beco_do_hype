@@ -1,0 +1,142 @@
+{% extends 'catalog/base.html' %}
+{% load static %}
+{% block title %}Home — ecommerce_loja{% endblock %}
+
+{% block content %}
+<div class="container">
+
+  <!-- HERO -->
+  <section class="row align-items-center g-4 mb-5">
+    <div class="col-lg-6">
+      <h1 class="display-5 fw-bold lh-1 mb-3">Encontre roupas que combinem com seu estilo</h1>
+      <p class="text-muted mb-4">
+        Navegue pela nossa diversificada linha de peças meticulosamente elaboradas, projetadas para realçar sua individualidade e confiança.
+      </p>
+      <div class="d-flex gap-2">
+        <a href="#" class="btn btn-dark btn-lg">Compre agora</a>
+        <a href="#" class="btn btn-outline-secondary btn-lg">Explore</a>
+      </div>
+      <!-- stats -->
+      <div class="row text-center mt-4 g-2">
+        <div class="col-4">
+          <div class="fs-5 fw-semibold">200+</div>
+          <div class="text-muted small">Marcas Nacionais</div>
+        </div>
+        <div class="col-4">
+          <div class="fs-5 fw-semibold">2,000+</div>
+          <div class="text-muted small">Peças de alta qualidade</div>
+        </div>
+        <div class="col-4">
+          <div class="fs-5 fw-semibold">30,000+</div>
+          <div class="text-muted small">Clientes satisfeitos</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HERO SLIDES (16:9, sem distorção) -->
+    <div class="col-lg-6">
+      <div id="heroCarousel"
+           class="carousel slide carousel-fade rounded-4 overflow-hidden border ratio ratio-16x9"
+           data-bs-ride="carousel"
+           data-bs-interval="3500">
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <img src="{% static 'catalog/img/hero/slide1.jpg' %}"
+                 class="d-block w-100 h-100" alt="Outfit 1" style="object-fit:cover;">
+          </div>
+          <div class="carousel-item">
+            <img src="{% static 'catalog/img/hero/slide2.jpg' %}"
+                 class="d-block w-100 h-100" alt="Outfit 2" style="object-fit:cover;">
+          </div>
+          <div class="carousel-item">
+            <img src="{% static 'catalog/img/hero/slide3.jpg' %}"
+                 class="d-block w-100 h-100" alt="Skate 1" style="object-fit:cover;">
+          </div>
+          <div class="carousel-item">
+            <img src="{% static 'catalog/img/hero/slide4.jpg' %}"
+                 class="d-block w-100 h-100" alt="Skate 2" style="object-fit:cover;">
+          </div>
+          <div class="carousel-item">
+            <img src="{% static 'catalog/img/hero/slide5.jpg' %}"
+                 class="d-block w-100 h-100" alt="Skate 3" style="object-fit:cover;">
+          </div>
+          <div class="carousel-item">
+            <img src="{% static 'catalog/img/hero/slide6.jpg' %}"
+                 class="d-block w-100 h-100" alt="Skate 4" style="object-fit:cover;">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BRANDS -->
+  <section class="mb-5">
+    <div class="brands-bar rounded-4 p-3 p-md-4">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <span class="fw-bold fs-5">CHRONIC</span>
+        <span class="fw-bold fs-5">Fire</span>
+        <span class="fw-bold fs-5">STRANGER</span>
+        <span class="fw-bold fs-5">THUNDER</span>
+        <span class="fw-bold fs-5">VANS</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEW ARRIVALS -->
+  <section class="mb-5">
+    <div class="d-flex align-items-center justify-content-between mb-3">
+      <h2 class="h4 m-0">Novidades</h2>
+      <a class="btn btn-outline-secondary btn-sm" href="#">Ver todos</a>
+    </div>
+    <div class="row g-4">
+      {% for p in new_arrivals %}
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="card product-card h-100">
+          <div class="ratio ratio-1x1">
+            <img src="{{ p.img }}" class="card-img-top" alt="{{ p.name }}">
+          </div>
+          <div class="card-body">
+            <h6 class="mb-1">{{ p.name }}</h6>
+            <div class="d-flex align-items-baseline gap-2">
+              <span class="fw-semibold">R$ {{ p.price }}</span>
+              {% if p.old_price %}
+                <span class="text-muted text-decoration-line-through small">R$ {{ p.old_price }}</span>
+              {% endif %}
+              {% if p.discount %}
+                <span class="badge bg-danger-subtle text-danger-emphasis border">{{ p.discount }}</span>
+              {% endif %}
+            </div>
+            <div class="small text-warning mt-1">★ ★ ★ ★ ☆ <span class="text-muted">(4.5)</span></div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- TOP SELLING -->
+  <section class="mb-4">
+    <div class="d-flex align-items-center justify-content-between mb-3">
+      <h2 class="h4 m-0">Mais vendidos</h2>
+      <a class="btn btn-outline-secondary btn-sm" href="#">Ver todos</a>
+    </div>
+    <div class="row g-4">
+      {% for p in top_selling %}
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="card product-card h-100">
+          <div class="ratio ratio-1x1">
+            <img src="{{ p.img }}" class="card-img-top" alt="{{ p.name }}">
+          </div>
+          <div class="card-body">
+            <h6 class="mb-1">{{ p.name }}</h6>
+            <div class="fw-semibold">R$ {{ p.price }}</div>
+            <div class="small text-warning mt-1">★ ★ ★ ★ ☆ <span class="text-muted">(4.5)</span></div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+</div>
+{% endblock %}

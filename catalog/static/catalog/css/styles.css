@@ -1,0 +1,84 @@
+/* -------- Tokens básicos -------- */
+:root{
+  --bg: #fff;
+  --text: #111;
+  --muted: #777;
+  --stroke: #e6e6e6;
+  --radius: 16px;
+}
+
+/* ====== Fonte display da barra de marcas ====== */
+@font-face{
+  font-family: "Gemstone";
+  src:
+    url("/static/catalog/fonts/Gemstone.woff2") format("woff2"),
+    url("/static/catalog/fonts/Urban Heroes.ttf") format("truetype"); /* se tiver só .ttf, mantém */
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Resetzinho leve */
+body { background: var(--bg); color: var(--text); }
+
+/* Header / Footer (ajustar depois com design final) */
+.bh-header, .bh-footer { background: #fff; }
+
+/* ---------- NAV / LOGO ---------- */
+.navbar-brand, .brand { text-decoration: none; }
+.brand-logo {
+  height: auto; width: 90px;
+  object-fit: contain; display: block;
+}
+.brand-text { font-weight: 700; letter-spacing: .3px; color: inherit; }
+
+/* ---------- LINKS DO MENU ---------- */
+.nav-link-inline { color: var(--muted); margin-left: 1rem; text-decoration: none; }
+.nav-link-inline:hover { color: var(--text); }
+
+/* ---------- PLACEHOLDERS (quando não tem img real) ---------- */
+.placeholder-img { background: #f2f2f2; border: 1px dashed var(--stroke); }
+
+/* ---------- HERO SLIDES (16:9, sem distorcer) ---------- */
+#heroCarousel { border-color: var(--stroke); }
+.hero-img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: inherit;
+}
+
+/* Opcional: se quiser o hero mais alto no mobile, descomente: */
+/*
+@media (max-width: 991.98px) {
+  .hero-img { aspect-ratio: 4 / 3; }
+}
+*/
+
+/* ---------- CARDS DE PRODUTO ---------- */
+.product-card {
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--stroke);
+}
+.product-card .card-img-top { object-fit: cover; }
+
+/* ---------- BARRA DE MARCAS (aplica Gemstone só aqui) ---------- */
+.brands-bar { background: #000; color: #fff; }
+.brands-bar span {
+  font-family: "Gemstone", Impact, "Anton", system-ui, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  line-height: 1;
+  font-weight: 400;                /* evita bold sintético */
+  font-size: clamp(1rem, 1.6vw, 1.25rem);
+}
+
+/* Fallback: se esquecer de colocar .brands-bar no HTML, aplica pela combinação de classes */
+.bg-black.text-white.rounded-4 > .d-flex span {
+  font-family: "Gemstone", Impact, "Anton", system-ui, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  line-height: 1;
+  font-weight: 400;
+}
