@@ -2,6 +2,7 @@
 {% block title %}Catálogo — ecommerce_loja{% endblock %}
 {% block content %}
 <div class="container">
+
   <!-- TODO: Hero / banner do Figma -->
   <section class="mb-4">
     <div class="placeholder-hero rounded-3 p-5 text-center">
@@ -28,10 +29,9 @@
     </div>
   </section>
 
-  <!-- Grade de produtos vazia (iremos injetar dados reais depois) -->
+  <!-- Grade de produtos vazia -->
   <section>
     <div class="row g-4">
-      <!-- TODO: substituir por loop do Django quando tivermos models -->
       {% for _ in 1|make_list:8 %}
       <div class="col-6 col-md-4 col-lg-3">
         <div class="card h-100 product-card">

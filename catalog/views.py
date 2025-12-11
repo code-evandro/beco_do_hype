@@ -3,7 +3,6 @@ from django.core.paginator import Paginator
 from .models import Product, Category, Size
 
 def home(request):
-    # Monta os dicionários que seu home.html espera
     new_qs = Product.objects.filter(active=True).prefetch_related('images')[:8]
     top_qs = Product.objects.filter(active=True).prefetch_related('images')[8:16]
 

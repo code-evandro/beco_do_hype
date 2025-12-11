@@ -5,7 +5,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 SECRET_KEY = 'django-insecure-coloque-uma-chave-segura-aqui'
 DEBUG = True
-ALLOWED_HOSTS = []  # ajuste quando for rodar em rede/produção
+ALLOWED_HOSTS = []  
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -14,7 +14,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'catalog',  # nosso app
+    'catalog', 
 ]
 
 MIDDLEWARE = [
@@ -32,7 +32,7 @@ ROOT_URLCONF = 'ecommerce_loja.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],  # usaremos templates dentro dos apps
+        'DIRS': [],  
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -47,7 +47,7 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'ecommerce_loja.wsgi.application'
 
-# SQLite para dev
+
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
@@ -59,14 +59,14 @@ DATABASES = {
 LANGUAGE_CODE = 'pt-br'
 TIME_ZONE = 'America/Sao_Paulo'
 USE_I18N = True
-USE_TZ = True  # mantenha True; Django lida bem com TZ
+USE_TZ = True  
 
 # Static (CSS/JS)
 STATIC_URL = 'static/'
-STATICFILES_DIRS = []  # vamos manter estáticos dentro dos apps
-STATIC_ROOT = BASE_DIR / 'staticfiles'  # coleta para prod
+STATICFILES_DIRS = []  
+STATIC_ROOT = BASE_DIR / 'staticfiles' 
 
-# Media (uploads: fotos de produtos)
+# Media 
 MEDIA_URL = 'media/'
 MEDIA_ROOT = BASE_DIR / 'media'
 

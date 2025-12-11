@@ -54,7 +54,6 @@ class Product(models.Model):
     def discount_percent(self):
         if self.old_price and self.old_price > 0 and self.price < self.old_price:
             pct = 100 * (self.old_price - self.price) / self.old_price
-            # arredonda como '20%'
             return f"{int(round(pct, 0))}%"
         return None
 
